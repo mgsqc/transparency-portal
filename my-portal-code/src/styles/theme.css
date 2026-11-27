@@ -1,0 +1,101 @@
+/* =============================================================
+   Theme. One typeface, quiet greys, one accent. Change the accent
+   here to rebrand; everything else follows.
+   ============================================================= */
+
+:root {
+  /* Paper and ink */
+  --paper: #ffffff;
+  --paper-2: #f7f7f5;
+  --paper-3: #eeeeea;
+  --rule: #e2e2dd;
+  --rule-soft: #eeeeea;
+  --ink: #161616;
+  --ink-2: #3d3d3a;
+  --ink-3: #6e6e68;
+  --ink-mute: #a0a09a;
+
+  /* Accent: Mandaluyong blue and yellow */
+  --accent: #1a4fa0;
+  --accent-deep: #123a78;
+  --accent-soft: #e8eef9;
+  --gold: #f5c400;
+  --gold-deep: #8a6a00;
+  --gold-soft: #fff6cc;
+  --positive: #1a4fa0;
+  --negative: #c0392b;
+  --neutral: #7a8699;
+
+  /* Chart colours: the President's proposal in yellow, the House version in blue */
+  --c-proposed: #f5c400;
+  --c-house: #1a4fa0;
+  /* Yellow family: projects from the President's proposal. Blue: added by the House. */
+  --c-same: #f5c400;
+  --c-raised: #c99a00;
+  --c-added: #1a4fa0;
+  --c-cut: #c0392b;
+  --c-review: #7a8699;
+
+  /* Type */
+  --font-body: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-hero: "Montserrat", var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout */
+  --page: 1120px;
+  --gutter: 28px;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "tnum";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { min-height: 100svh; display: flex; flex-direction: column; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent-deep); }
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+h1, h2, h3 {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Small quiet labels: metadata, never sentences. */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin: 0 0 10px;
+}
+.eyebrow .sep { color: var(--ink-mute); padding: 0 6px; }
+.label {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--ink-3); }
